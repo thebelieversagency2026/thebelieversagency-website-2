@@ -1,55 +1,401 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Website Is Under Maintenance</title>
+  <title>জীবনের পাতা থেকে তুলে আনা কিছু সত্য গল্প — অপেক্ষায় থাকুন!</title>
+  <meta name="description" content="কোনো কল্পকাহিনি নয়—এগুলো আমার জীবনে ঘটে যাওয়া সব সত্য গল্প, যেখানে রয়েছে কীভাবে আমি একেকটা বোন পেয়েছি, কীভাবে একেকটা ভালোবাসা পেয়েছি সেই গল্প। আগামী ১৭ই ডিসেম্বর ২০২৬, ঠিক সকাল ১১:০০টায় উন্মোচিত হতে যাচ্ছে এই গল্পের ভুবন।" />
+
+  <!-- Google Fonts for Clean Bengali & Literary Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet" />
+
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    :root {
+      --bg-cream: #FDF8F2;
+      --bg-card: #FFFFFF;
+      --crimson: #C9084E;
+      --crimson-dark: #9E053C;
+      --crimson-soft: rgba(201, 8, 78, 0.08);
+      --charcoal: #1E1B18;
+      --muted-ink: #5A524C;
+      --border-warm: #EADFD3;
+      --shadow-soft: 0 18px 45px rgba(30, 27, 24, 0.08);
     }
 
-    html, body {
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--charcoal);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    /* Subtle literary background accent */
+    body::before {
+      content: "";
+      position: fixed;
+      top: -120px;
+      right: -120px;
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(201, 8, 78, 0.09) 0%, rgba(253, 248, 242, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .top-bar {
+      height: 6px;
       width: 100%;
-      height: 100%;
-      background-color: #0b0614;
+      background: linear-gradient(90deg, var(--crimson-dark), var(--crimson), #E62E71);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 44px;
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    /* Banner Frame */
+    .banner-wrapper {
+      background: var(--bg-card);
+      padding: 10px;
+      border-radius: 20px;
+      border: 1px solid var(--border-warm);
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 32px;
       overflow: hidden;
     }
 
-    .maintenance-wrapper {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at center, #1d0c2e 0%, #090510 100%);
-    }
-
-    .maintenance-wrapper img {
+    .banner-wrapper img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
+      height: auto;
       display: block;
-      user-select: none;
-      -webkit-user-drag: none;
+      border-radius: 13px;
+      object-fit: cover;
     }
 
-    /* খুব ছোট বা আল্ট্রা-ওয়াইড স্ক্রিনে লেখা যেন না কাটে */
-    @media (max-aspect-ratio: 4/3) {
-      .maintenance-wrapper img {
-        object-fit: contain;
+    /* Launch Date Pill */
+    .launch-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border: 1px solid rgba(201, 8, 78, 0.22);
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--crimson);
+      animation: pulse 1.6s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
+    }
+
+    /* Main Headline */
+    h1.headline {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: clamp(1.65rem, 3.8vw, 2.55rem);
+      font-weight: 700;
+      color: var(--charcoal);
+      line-height: 1.35;
+      margin-bottom: 16px;
+    }
+
+    h1.headline span {
+      color: var(--crimson);
+    }
+
+    /* Story Description */
+    .story-desc {
+      max-width: 740px;
+      margin: 0 auto 30px;
+      font-size: clamp(1.03rem, 2vw, 1.16rem);
+      color: var(--muted-ink);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border-warm);
+      border-radius: 16px;
+      padding: 20px 24px;
+      box-shadow: 0 6px 20px rgba(30, 27, 24, 0.03);
+    }
+
+    .story-desc strong {
+      color: var(--charcoal);
+      font-weight: 600;
+    }
+
+    /* Countdown Section */
+    .countdown-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: 22px;
+      padding: 26px 20px 28px;
+      box-shadow: var(--shadow-soft);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .countdown-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--border-warm);
+    }
+
+    .countdown-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--charcoal);
+    }
+
+    .lang-toggle {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-warm);
+      color: var(--crimson);
+      font-family: 'Hind Siliguri', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 5px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-toggle:hover {
+      background: var(--crimson);
+      color: #FFFFFF;
+      border-color: var(--crimson);
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .time-box {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-warm);
+      border-radius: 16px;
+      padding: 16px 10px;
+      transition: transform 0.2s ease;
+    }
+
+    .time-box:hover {
+      transform: translateY(-3px);
+      border-color: rgba(201, 8, 78, 0.35);
+    }
+
+    .time-value {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: clamp(1.85rem, 4.5vw, 2.75rem);
+      font-weight: 700;
+      color: var(--crimson);
+      line-height: 1.15;
+      display: block;
+    }
+
+    .time-label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--muted-ink);
+      margin-top: 6px;
+      display: block;
+    }
+
+    .live-banner {
+      display: none;
+      padding: 18px;
+      background: var(--crimson-soft);
+      border: 1px solid var(--crimson);
+      border-radius: 14px;
+      color: var(--crimson);
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 18px 16px 24px;
+      font-size: 0.92rem;
+      color: var(--muted-ink);
+      border-top: 1px solid var(--border-warm);
+      background: rgba(255, 255, 255, 0.55);
+      position: relative;
+      z-index: 1;
+    }
+
+    footer span {
+      color: var(--crimson);
+      font-weight: 600;
+    }
+
+    @media (max-width: 540px) {
+      .timer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .countdown-header {
+        justify-content: center;
+      }
+
+      .story-desc {
+        padding: 16px 16px;
       }
     }
   </style>
 </head>
 <body>
-  <main class="maintenance-wrapper" aria-label="Website Under Maintenance">
-    <img src="maintenance.png" alt="Website Is Under Maintenance" />
+  <div class="top-bar"></div>
+
+  <main class="container">
+    <!-- Banner Image -->
+    <div class="banner-wrapper">
+      <img
+        src="Bengali Literary Coming Soon Banner.png"
+        alt="জীবনের পাতা থেকে তুলে আনা কিছু সত্য গল্প — Coming Soon — অপেক্ষায় থাকুন!"
+      />
+    </div>
+
+    <!-- Launch Date Badge -->
+    <div class="launch-badge">
+      <span class="pulse-dot"></span>
+      <span>উদ্বোধন: ১৭ই ডিসেম্বর ২০২৬ • সকাল ১১:০০টা</span>
+    </div>
+
+    <!-- Headline -->
+    <h1 class="headline">
+      জীবনের পাতা থেকে তুলে আনা কিছু <span>সত্য গল্প</span> — অপেক্ষায় থাকুন!
+    </h1>
+
+    <!-- Authentic Personal Story Intro -->
+    <p class="story-desc">
+      কোনো কল্পকাহিনি নয়—এগুলো আমার জীবনে ঘটে যাওয়া সব <strong>সত্য গল্প</strong>, যেখানে রয়েছে কীভাবে আমি একেকটা <strong>বোন</strong> পেয়েছি, কীভাবে একেকটা <strong>ভালোবাসা</strong> পেয়েছি সেই গল্প। আগামী <strong>১৭ই ডিসেম্বর ২০২৬, ঠিক সকাল ১১:০০টায়</strong> উন্মোচিত হতে যাচ্ছে এই গল্পের ভুবন।
+    </p>
+
+    <!-- Countdown Timer Card -->
+    <section class="countdown-card" aria-label="উদ্বোধনের কাউন্টডাউন টাইমার">
+      <div class="countdown-header">
+        <span class="countdown-title">গল্পের পাতা খুলতে বাকি আর মাত্র...</span>
+        <button type="button" id="digitToggle" class="lang-toggle">
+          সংখ্যা: বাংলা (০-৯)
+        </button>
+      </div>
+
+      <div class="timer-grid" id="timerGrid">
+        <div class="time-box">
+          <span class="time-value" id="days">০০</span>
+          <span class="time-label">দিন</span>
+        </div>
+        <div class="time-box">
+          <span class="time-value" id="hours">০০</span>
+          <span class="time-label">ঘণ্টা</span>
+        </div>
+        <div class="time-box">
+          <span class="time-value" id="minutes">০০</span>
+          <span class="time-label">মিনিট</span>
+        </div>
+        <div class="time-box">
+          <span class="time-value" id="seconds">০০</span>
+          <span class="time-label">সেকেন্ড</span>
+        </div>
+      </div>
+
+      <div class="live-banner" id="liveBanner">
+        অপেক্ষার প্রহর শেষ! আমাদের সত্য গল্পের ভুবন এখন উন্মুক্ত।
+      </div>
+    </section>
   </main>
+
+  <footer>
+    © ২০২৬ <span>তাসিফ ইসলাম</span> • জীবনের পাতা থেকে তুলে আনা কিছু সত্য গল্প • লঞ্চ: ১৭ই ডিসেম্বর ২০২৬, সকাল ১১:০০টা
+  </footer>
+
+  <script>
+    // Target: December 17, 2026 at 11:00:00 AM Bangladesh Standard Time (+06:00)
+    const targetTime = new Date("2026-12-17T11:00:00+06:00").getTime();
+
+    let useBanglaDigits = true;
+    const banglaDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+
+    function formatNumber(num) {
+      const padded = String(num).padStart(2, '0');
+      if (!useBanglaDigits) return padded;
+      return padded.replace(/\d/g, (digit) => banglaDigits[Number(digit)]);
+    }
+
+    const daysEl = document.getElementById('days');
+    const hoursEl = document.getElementById('hours');
+    const minutesEl = document.getElementById('minutes');
+    const secondsEl = document.getElementById('seconds');
+    const timerGrid = document.getElementById('timerGrid');
+    const liveBanner = document.getElementById('liveBanner');
+    const digitToggle = document.getElementById('digitToggle');
+
+    function updateCountdown() {
+      const now = Date.now();
+      const distance = targetTime - now;
+
+      if (distance <= 0) {
+        timerGrid.style.display = 'none';
+        liveBanner.style.display = 'block';
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      daysEl.textContent = formatNumber(days);
+      hoursEl.textContent = formatNumber(hours);
+      minutesEl.textContent = formatNumber(minutes);
+      secondsEl.textContent = formatNumber(seconds);
+    }
+
+    digitToggle.addEventListener('click', () => {
+      useBanglaDigits = !useBanglaDigits;
+      digitToggle.textContent = useBanglaDigits
+        ? 'সংখ্যা: বাংলা (০-৯)'
+        : 'সংখ্যা: English (0-9)';
+      updateCountdown();
+    });
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
 </body>
 </html>
